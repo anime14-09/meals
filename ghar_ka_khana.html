@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghar Ka Khana — Anuj & Meenakshi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron:#E8760A;--saffron-light:#FDF0E0;--saffron-mid:#F5A94E;
+  --turmeric:#C9622F;--olive:#3D5A2E;--olive-light:#EFF4EB;--olive-mid:#7A9E6B;
+  --cream:#FBF7F0;--cream-dark:#F0E9DC;--charcoal:#2A2118;--charcoal-mid:#5C4A35;
+  --charcoal-light:#9C8572;--white:#FFFFFF;
+  --card-border:rgba(200,160,100,0.22);--card-shadow:0 2px 18px rgba(42,33,24,0.09);
+  --protein-color:#1A6B45;--protein-bg:#E8F5EE;
+  --calorie-color:#8B3A0F;--calorie-bg:#FDF0E6;
+  --veg:#3D5A2E;--veg-bg:#EFF4EB;
+  --nonveg:#8B3A0F;--nonveg-bg:#FDF0E6;
+  --purple:#5B3FA0;--purple-bg:#F0EBF8;
+  --radius:14px;--radius-sm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--charcoal);min-height:100vh;}
+
+/* SETUP SCREEN */
+#setupScreen{position:fixed;inset:0;background:var(--charcoal);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;padding:32px;}
+#setupScreen h1{font-family:'Cormorant Garamond',serif;color:var(--cream);font-size:32px;text-align:center;}
+#setupScreen p{color:var(--charcoal-light);font-size:14px;text-align:center;max-width:480px;line-height:1.7;}
+.setup-box{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius);padding:24px;width:100%;max-width:480px;}
+.setup-box label{display:block;font-size:12px;color:var(--saffron-mid);font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px;margin-top:14px;}
+.setup-box label:first-child{margin-top:0;}
+.setup-box input{width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:10px 14px;color:var(--cream);font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;}
+.setup-box input:focus{border-color:var(--saffron-mid);}
+.setup-box input::placeholder{color:rgba(255,255,255,0.25);}
+.setup-note{font-size:12px;color:var(--charcoal-light);line-height:1.6;margin-top:10px;}
+.btn-setup{width:100%;padding:13px;background:var(--saffron);border:none;border-radius:10px;color:white;font-size:15px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;margin-top:16px;transition:background .2s;}
+.btn-setup:hover{background:var(--turmeric);}
+.setup-skip{color:var(--charcoal-light);font-size:12px;cursor:pointer;text-decoration:underline;margin-top:4px;}
+.setup-skip:hover{color:var(--saffron-mid);}
+#setupErr{color:#F08080;font-size:12px;text-align:center;display:none;}
+
+/* HEADER */
+.site-header{background:var(--charcoal);position:sticky;top:0;z-index:100;border-bottom:3px solid var(--saffron);}
+.header-inner{max-width:1440px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.site-title{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--cream);letter-spacing:.5px;}
+.site-title span{color:var(--saffron-mid);}
+.header-sub{font-size:11px;color:var(--charcoal-light);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.sync-badge{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:5px 12px;font-size:12px;color:var(--cream);}
+.sync-dot{width:7px;height:7px;border-radius:50%;background:#aaa;flex-shrink:0;transition:background .4s;}
+.sync-dot.live{background:#4ADE80;box-shadow:0 0 6px rgba(74,222,128,.5);}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.btn{padding:7px 15px;border-radius:20px;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:500;transition:all .2s;}
+.btn-ghost{background:rgba(255,255,255,0.08);color:var(--cream);border:1px solid rgba(255,255,255,0.14);}
+.btn-ghost:hover{background:rgba(255,255,255,0.16);}
+.btn-primary{background:var(--saffron);color:white;}
+.btn-primary:hover{background:var(--turmeric);}
+.btn-sm{padding:5px 10px;font-size:11px;}
+
+/* LAYOUT */
+.main-layout{max-width:1440px;margin:0 auto;padding:22px 28px;display:grid;grid-template-columns:1fr 330px;gap:22px;}
+.left-col{display:flex;flex-direction:column;gap:22px;}
+.right-col{display:flex;flex-direction:column;gap:18px;}
+
+/* SECTION LABEL */
+.section-label{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--charcoal);margin-bottom:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--card-border);}
+.section-badge{font-size:10px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;background:var(--saffron);color:white;padding:3px 8px;border-radius:10px;margin-left:auto;white-space:nowrap;}
+
+/* MORNING CARD */
+.morning-card{background:var(--charcoal);border-radius:var(--radius);padding:20px 24px;border-left:4px solid var(--saffron-mid);}
+.morning-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px;}
+.morning-title{font-family:'Cormorant Garamond',serif;color:var(--cream);font-size:17px;margin-bottom:4px;}
+.morning-sub{font-size:11px;color:var(--charcoal-light);letter-spacing:.5px;}
+.morning-macros{text-align:right;flex-shrink:0;}
+.macro-big{font-size:26px;font-weight:600;color:var(--saffron-mid);line-height:1;}
+.macro-lbl{font-size:10px;color:var(--charcoal-light);letter-spacing:.4px;margin-top:2px;}
+.macro-pair{display:flex;gap:14px;}
+.morning-section{margin-bottom:12px;}
+.morning-sec-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--charcoal-light);margin-bottom:6px;}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;}
+.morning-pill{background:rgba(255,255,255,0.08);color:var(--cream);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:4px 11px;font-size:12px;cursor:pointer;transition:all .2s;user-select:none;}
+.morning-pill.selected{background:var(--saffron);border-color:var(--saffron);color:white;}
+.morning-pill.veg-pill.selected{background:var(--olive);border-color:var(--olive);}
+
+/* WEEK GRID */
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;}
+.day-card{background:var(--white);border:1px solid var(--card-border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--card-shadow);cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;}
+.day-card:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(42,33,24,.13);}
+.day-card.active-day{border:2px solid var(--saffron);}
+.day-top-bar{height:4px;width:100%;}
+.bar-veg{background:var(--olive-mid);}
+.bar-nonveg{background:var(--saffron);}
+.bar-both{background:linear-gradient(90deg,var(--saffron) 50%,var(--olive-mid) 50%);}
+.bar-out{background:var(--purple);}
+.day-header{padding:7px 9px;background:var(--cream-dark);display:flex;justify-content:space-between;align-items:center;}
+.day-name{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--charcoal-mid);}
+.day-badge{font-size:9px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding:2px 6px;border-radius:5px;}
+.badge-veg{background:var(--veg-bg);color:var(--veg);}
+.badge-nonveg{background:var(--nonveg-bg);color:var(--nonveg);}
+.badge-out{background:var(--purple-bg);color:var(--purple);}
+.badge-both{background:var(--saffron-light);color:var(--saffron);}
+.day-body{padding:9px 10px;}
+.meal-slot{margin-bottom:7px;padding-bottom:7px;border-bottom:1px dashed var(--card-border);}
+.meal-slot:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.meal-type-lbl{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--charcoal-light);margin-bottom:2px;}
+.meal-name-sm{font-size:11px;font-weight:500;color:var(--charcoal);line-height:1.3;}
+.meal-protein-sm{font-size:10px;color:var(--protein-color);font-weight:500;margin-top:1px;}
+.meal-cal-sm{font-size:9px;color:var(--charcoal-light);}
+.love-note{font-size:9px;color:var(--saffron-mid);font-style:italic;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+/* DETAIL PANEL */
+.detail-panel{background:var(--white);border:1px solid var(--card-border);border-radius:var(--radius);box-shadow:var(--card-shadow);overflow:hidden;}
+.detail-header{background:var(--charcoal);padding:16px 22px;}
+.detail-day-title{font-family:'Cormorant Garamond',serif;color:var(--cream);font-size:24px;}
+.detail-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;}
+.detail-body{padding:20px;}
+.macro-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px;}
+.macro-box{background:var(--cream);border-radius:var(--radius-sm);padding:10px 12px;text-align:center;}
+.macro-box-val{font-size:19px;font-weight:600;color:var(--charcoal);}
+.macro-box-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--charcoal-light);margin-top:2px;}
+.macro-box.hi{background:var(--protein-bg);}
+.macro-box.hi .macro-box-val{color:var(--protein-color);}
+
+.detail-section{margin-bottom:18px;}
+.detail-sec-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--charcoal-light);margin-bottom:9px;padding-bottom:4px;border-bottom:1px solid var(--card-border);}
+.meal-detail-row{background:var(--cream);border-radius:var(--radius-sm);padding:11px 14px;margin-bottom:8px;}
+.meal-detail-name{font-weight:600;font-size:14px;color:var(--charcoal);margin-bottom:5px;}
+.meal-detail-note{font-size:12px;color:var(--charcoal-light);margin-bottom:7px;font-style:italic;}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;}
+.chip{font-size:11px;padding:3px 9px;border-radius:10px;font-weight:500;}
+.chip-p{background:var(--protein-bg);color:var(--protein-color);}
+.chip-c{background:var(--calorie-bg);color:var(--calorie-color);}
+.chip-carb{background:#EEF2FF;color:#3730A3;}
+.chip-fat{background:#FFF7E6;color:#92400E;}
+.chip-veg{background:var(--veg-bg);color:var(--veg);}
+.chip-nonveg{background:var(--nonveg-bg);color:var(--nonveg);}
+
+.prep-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:7px;font-size:13px;line-height:1.4;}
+.prep-dot{width:6px;height:6px;border-radius:50%;background:var(--saffron);margin-top:5px;flex-shrink:0;}
+.prep-dot.g{background:var(--olive-mid);}
+.prep-dot.p{background:var(--purple);}
+
+/* MEAL PICKER */
+.meal-type-tabs{display:flex;gap:0;background:var(--cream-dark);border-radius:10px;padding:3px;margin-bottom:12px;}
+.type-tab{flex:1;padding:6px 8px;border:none;border-radius:8px;background:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:500;color:var(--charcoal-light);cursor:pointer;transition:all .2s;}
+.type-tab.active{background:var(--white);color:var(--charcoal);box-shadow:0 1px 4px rgba(0,0,0,.08);}
+.meal-picker-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:320px;overflow-y:auto;padding-right:4px;}
+.meal-option-btn{padding:8px 10px;border:1px solid var(--card-border);border-radius:8px;background:var(--cream);color:var(--charcoal-mid);font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .18s;text-align:left;line-height:1.4;}
+.meal-option-btn:hover{background:var(--saffron-light);border-color:var(--saffron);color:var(--saffron);}
+.meal-option-btn.sel{background:var(--saffron);color:white;border-color:var(--saffron);}
+.meal-option-btn.veg-opt:hover{background:var(--olive-light);border-color:var(--olive-mid);color:var(--olive);}
+.meal-option-btn.veg-opt.sel{background:var(--olive);color:white;border-color:var(--olive);}
+.meal-option-btn.out-opt:hover{background:var(--purple-bg);border-color:var(--purple);color:var(--purple);}
+.meal-option-btn.out-opt.sel{background:var(--purple);color:white;border-color:var(--purple);}
+.opt-macro{font-size:9px;opacity:.75;margin-top:2px;}
+.opt-tag{display:inline-block;font-size:8px;padding:1px 5px;border-radius:4px;margin-left:4px;font-weight:600;vertical-align:middle;}
+.tag-v{background:var(--veg-bg);color:var(--veg);}
+.tag-n{background:var(--nonveg-bg);color:var(--nonveg);}
+.tag-b{background:var(--saffron-light);color:var(--saffron);}
+
+/* LUNCH OPTIONS */
+.lunch-option-row{display:flex;gap:6px;margin-top:6px;}
+.lunch-opt-btn{flex:1;padding:7px 10px;border:1px solid var(--card-border);border-radius:8px;background:var(--cream);font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all .18s;font-weight:500;color:var(--charcoal-mid);}
+.lunch-opt-btn:hover{background:var(--saffron-light);border-color:var(--saffron);color:var(--saffron);}
+.lunch-opt-btn.sel{background:var(--saffron);color:white;border-color:var(--saffron);}
+
+/* COMPLIMENT CARD */
+.compliment-card{background:linear-gradient(135deg,#2A1810 0%,#3D2010 100%);border-radius:var(--radius);padding:16px 20px;border:1px solid rgba(232,118,10,.3);margin-top:4px;}
+.compliment-heart{font-size:20px;margin-bottom:6px;}
+.compliment-text{font-family:'Cormorant Garamond',serif;color:var(--cream);font-size:15px;line-height:1.6;margin-bottom:6px;}
+.compliment-love{font-size:12px;color:var(--saffron-mid);font-style:italic;}
+
+/* OUTSIDE FOOD */
+.outside-section{background:var(--purple-bg);border:1px solid rgba(91,63,160,.2);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px;}
+.outside-title{font-size:12px;font-weight:600;color:var(--purple);margin-bottom:8px;letter-spacing:.3px;}
+.outside-sub{font-size:11px;color:var(--charcoal-light);margin-bottom:8px;}
+.outside-opts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.outside-opt-btn{padding:6px 12px;border:1px solid rgba(91,63,160,.25);border-radius:20px;background:rgba(91,63,160,.08);color:var(--purple);font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .18s;font-weight:500;}
+.outside-opt-btn:hover,.outside-opt-btn.sel{background:var(--purple);color:white;border-color:var(--purple);}
+.food-item-opts{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.food-item-btn{padding:6px 10px;border:1px solid var(--card-border);border-radius:8px;background:var(--white);color:var(--charcoal-mid);font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .18s;text-align:left;}
+.food-item-btn:hover{background:var(--purple-bg);border-color:rgba(91,63,160,.3);color:var(--purple);}
+.food-item-btn.sel{background:var(--purple);color:white;border-color:var(--purple);}
+.restaurant-list{background:rgba(91,63,160,.06);border-radius:8px;padding:10px 12px;margin-top:8px;}
+.restaurant-item{font-size:11px;color:var(--charcoal-mid);padding:4px 0;border-bottom:1px dashed rgba(91,63,160,.15);display:flex;gap:6px;align-items:flex-start;}
+.restaurant-item:last-child{border-bottom:none;}
+.rest-dot{width:5px;height:5px;border-radius:50%;background:var(--purple);flex-shrink:0;margin-top:4px;}
+.rest-info strong{display:block;font-size:11px;color:var(--charcoal);}
+.rest-info span{font-size:10px;color:var(--charcoal-light);}
+
+/* SIDEBAR */
+.sidebar-card{background:var(--white);border:1px solid var(--card-border);border-radius:var(--radius);box-shadow:var(--card-shadow);overflow:hidden;}
+.sidebar-head{padding:12px 16px;}
+.sidebar-head h3{font-family:'Cormorant Garamond',serif;font-size:16px;margin-bottom:2px;}
+.sidebar-head .sh-sub{font-size:11px;opacity:.7;}
+.sidebar-body{padding:14px 16px;}
+.tabs{display:flex;gap:0;background:var(--cream-dark);border-radius:10px;padding:3px;margin-bottom:12px;}
+.tab-btn{flex:1;padding:6px 8px;border:none;border-radius:8px;background:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:500;color:var(--charcoal-light);cursor:pointer;transition:all .2s;}
+.tab-btn.active{background:var(--white);color:var(--charcoal);box-shadow:0 1px 4px rgba(0,0,0,.08);}
+.prep-group{margin-bottom:13px;}
+.prep-group-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--charcoal-light);margin-bottom:6px;}
+.prep-item-card{background:var(--cream);border-radius:8px;padding:8px 10px;margin-bottom:5px;font-size:12px;line-height:1.5;display:flex;gap:8px;align-items:flex-start;}
+.prep-item-card .pi{font-size:14px;flex-shrink:0;margin-top:1px;}
+
+/* GROCERY */
+.grocery-item{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid var(--card-border);cursor:pointer;transition:background .15s;}
+.grocery-item:last-child{border-bottom:none;}
+.grocery-item:hover{background:var(--cream);border-radius:6px;}
+.g-check{width:16px;height:16px;border:1.5px solid var(--charcoal-light);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;}
+.g-check.done{background:var(--olive);border-color:var(--olive);}
+.g-check.done::after{content:'✓';font-size:10px;color:white;font-weight:700;}
+.g-name{flex:1;font-size:13px;color:var(--charcoal);transition:color .15s;}
+.g-name.done{text-decoration:line-through;color:var(--charcoal-light);}
+.g-qty{font-size:11px;color:var(--charcoal-light);font-style:italic;}
+
+/* TODO */
+.todo-item{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid var(--card-border);cursor:pointer;}
+.todo-item:last-child{border-bottom:none;}
+.todo-text{flex:1;font-size:13px;transition:all .15s;}
+.todo-text.done{text-decoration:line-through;color:var(--charcoal-light);}
+.todo-del{width:18px;height:18px;border-radius:50%;background:none;border:none;color:var(--charcoal-light);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s;font-family:'Plus Jakarta Sans',sans-serif;}
+.todo-item:hover .todo-del{opacity:1;}
+.todo-del:hover{color:#E05040;}
+.add-row{display:flex;gap:6px;margin-top:10px;}
+.add-row input{flex:1;padding:7px 10px;border:1px solid var(--card-border);border-radius:7px;font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--charcoal);background:var(--cream);outline:none;}
+.add-row input:focus{border-color:var(--olive-mid);}
+.add-row button{padding:7px 13px;border:none;border-radius:7px;font-size:12px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--charcoal);color:var(--cream);padding:11px 20px;border-radius:24px;font-size:13px;border-left:3px solid var(--saffron-mid);opacity:0;transform:translateY(12px);transition:all .3s;z-index:9998;pointer-events:none;}
+.toast.show{opacity:1;transform:translateY(0);}
+
+/* LEGEND */
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--charcoal-mid);}
+.leg-dot{width:8px;height:8px;border-radius:50%;}
+
+@media(max-width:1100px){.main-layout{grid-template-columns:1fr;}.week-grid{grid-template-columns:repeat(4,1fr);}.right-col{display:grid;grid-template-columns:1fr 1fr;}}
+@media(max-width:700px){.week-grid{grid-template-columns:repeat(2,1fr);}.right-col{grid-template-columns:1fr;}.macro-strip{grid-template-columns:repeat(2,1fr);}.header-inner{flex-direction:column;gap:10px;align-items:flex-start;}}
+</style>
+</head>
+<body>
+
+<!-- FIREBASE SETUP SCREEN -->
+<div id="setupScreen">
+  <h1>🍛 Ghar Ka Khana</h1>
+  <p>Welcome, Anuj & Meenakshi! To sync your meal planner between both your devices in real time, enter your Firebase Realtime Database URL below.<br><br>
+  <strong style="color:var(--saffron-mid);">How to get your Firebase URL:</strong><br>
+  1. Go to <a href="https://console.firebase.google.com" target="_blank" style="color:var(--saffron-mid);">console.firebase.google.com</a><br>
+  2. Create a project → Add a Realtime Database<br>
+  3. Start in <strong>test mode</strong> (for easy setup)<br>
+  4. Copy the database URL — looks like: <code style="color:var(--saffron-mid);">https://YOUR-APP.firebaseio.com</code>
+  </p>
+  <div class="setup-box">
+    <label>Firebase Realtime Database URL</label>
+    <input type="url" id="fbUrl" placeholder="https://your-app-default-rtdb.firebaseio.com" />
+    <label>Household Name (optional)</label>
+    <input type="text" id="hhName" placeholder="Anuj & Meenakshi" value="Anuj & Meenakshi" />
+    <div class="setup-note">⚡ Once set, both Anuj and Meenakshi can open this file in any browser and all changes sync instantly. The URL is saved in this browser for future use.</div>
+    <div id="setupErr">❌ Could not connect. Please check the URL and make sure database rules allow read/write.</div>
+    <button class="btn-setup" onclick="connectFirebase()">Connect & Sync 🔥</button>
+  </div>
+  <div class="setup-skip" onclick="skipSetup()">Skip for now — use local storage only</div>
+</div>
+
+<!-- MAIN APP -->
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <div class="site-title">🍛 <span>Ghar Ka Khana</span></div>
+      <div class="header-sub" id="hhLabel">Anuj &amp; Meenakshi · Weekly Meal Planner</div>
+    </div>
+    <div class="sync-badge"><div class="sync-dot" id="syncDot"></div><span id="syncLabel">Not synced</span></div>
+    <div class="header-actions">
+      <button class="btn btn-ghost btn-sm" onclick="showSetup()">⚙ Firebase</button>
+      <button class="btn btn-ghost btn-sm" onclick="resetAll()">Reset Week</button>
+    </div>
+  </div>
+</header>
+
+<div class="main-layout">
+  <div class="left-col">
+
+    <!-- MORNING -->
+    <div>
+      <div class="section-label">☀️ Morning Routine <span class="section-badge">Select &amp; Update</span></div>
+      <div class="morning-card">
+        <div class="morning-top">
+          <div>
+            <div class="morning-title">Anuj &amp; Meenakshi's Morning 🌅</div>
+            <div class="morning-sub">Select what you're having today — updates for both</div>
+          </div>
+          <div class="morning-macros">
+            <div class="macro-pair">
+              <div><div class="macro-big" id="mornCal">0</div><div class="macro-lbl">kcal</div></div>
+              <div><div class="macro-big" style="font-size:20px" id="mornProt">0g</div><div class="macro-lbl">protein</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="morning-section">
+          <div class="morning-sec-label">☕ Drinks (pick one)</div>
+          <div class="pill-row" id="drinkPills"></div>
+        </div>
+        <div class="morning-section">
+          <div class="morning-sec-label">🥜 Snacks (pick any)</div>
+          <div class="pill-row" id="snackPills"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK -->
+    <div>
+      <div class="section-label">📅 Full Week — Sun to Sun
+        <div class="legend" style="margin-left:auto;margin-bottom:0;">
+          <div class="leg-item"><div class="leg-dot" style="background:var(--saffron)"></div>Non-Veg</div>
+          <div class="leg-item"><div class="leg-dot" style="background:var(--olive-mid)"></div>Veg</div>
+          <div class="leg-item"><div class="leg-dot" style="background:var(--saffron);opacity:.5"></div>Both</div>
+          <div class="leg-item"><div class="leg-dot" style="background:var(--purple)"></div>Outside</div>
+        </div>
+      </div>
+      <div class="week-grid" id="weekGrid"></div>
+    </div>
+
+    <!-- DETAIL -->
+    <div class="detail-panel" id="detailPanel">
+      <div id="detailContent">
+        <div style="padding:36px;text-align:center;color:var(--charcoal-light);">
+          <div style="font-size:36px;margin-bottom:10px;">👆</div>
+          <div style="font-size:14px;">Click any day to see details, change meals, and manage prep</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT COL -->
+  <div class="right-col">
+
+    <!-- PREP GUIDE -->
+    <div class="sidebar-card">
+      <div class="sidebar-head" style="background:var(--olive);color:var(--cream);">
+        <h3 style="color:var(--cream);">🥄 Prep Ahead Guide</h3>
+        <div class="sh-sub" style="color:#9FE1CB;">Make once, use all week</div>
+      </div>
+      <div class="sidebar-body">
+        <div class="prep-group">
+          <div class="prep-group-title">🧅 Wet Preps — Fridge 4-5 Days</div>
+          <div class="prep-item-card"><span class="pi">🧅</span><div><strong>Onion-Tomato Masala Base</strong> — Sauté onions golden, add tomatoes, ginger-garlic, haldi, red chilli. Cook dry. Store glass jar. Use for all daals, curries, sabzi.</div></div>
+          <div class="prep-item-card"><span class="pi">🧄</span><div><strong>Ginger-Garlic Paste</strong> — 50/50 blend with drop of oil. Sealed jar, 5-6 days. Use 1 tbsp per dish.</div></div>
+          <div class="prep-item-card"><span class="pi">🍅</span><div><strong>Chopped Onion + Tomato</strong> — Separate airtight boxes. Onion 3-4 days, tomato 2-3 days.</div></div>
+        </div>
+        <div class="prep-group">
+          <div class="prep-group-title">🍗 Protein Preps — Fridge 3 Days</div>
+          <div class="prep-item-card"><span class="pi">🍗</span><div><strong>Marinated Chicken Breast</strong> — Curd + ginger-garlic + spices. Store RAW in ziplock. Air fry 18 min / 200°C fresh each time.</div></div>
+          <div class="prep-item-card"><span class="pi">🥚</span><div><strong>Boiled Eggs Batch</strong> — 6-8 at once. Unpeeled in fridge. Good 5 days.</div></div>
+        </div>
+        <div class="prep-group">
+          <div class="prep-group-title">🫙 Long-Term — Airtight Container</div>
+          <div class="prep-item-card"><span class="pi">🌶</span><div><strong>Punjabi Masala Mix</strong> — Coriander + cumin + red chilli + garam masala + amchur. One dabba covers the week.</div></div>
+          <div class="prep-item-card"><span class="pi">🫘</span><div><strong>Pre-boiled Rajma / Chole</strong> — Soak 8-12 hrs, pressure cook, freeze in portions. Thaw + tadka = 10 min meal.</div></div>
+          <div class="prep-item-card"><span class="pi">🍚</span><div><strong>Cooked Rice</strong> — Slightly undercooked, fridge 2 days. Fried rice next day in 8 min.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROCERY -->
+    <div class="sidebar-card">
+      <div class="sidebar-head" style="background:var(--turmeric);color:white;">
+        <h3 style="color:white;">🛒 Grocery List</h3>
+        <div class="sh-sub" id="groceryProg">Loading...</div>
+      </div>
+      <div class="sidebar-body">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="gTab('weekly')" id="gtab-weekly">Essentials</button>
+          <button class="tab-btn" onclick="gTab('custom')" id="gtab-custom">My List</button>
+        </div>
+        <div id="groceryList"></div>
+        <div class="add-row" id="addGrocRow" style="display:none;">
+          <input type="text" id="newGrocInput" placeholder="Item - qty (optional)" onkeydown="if(event.key==='Enter')addGroc()">
+          <button onclick="addGroc()" style="background:var(--olive);color:white;">+</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" onclick="clearGrocDone()">Clear done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TODO -->
+    <div class="sidebar-card">
+      <div class="sidebar-head" style="background:#3D2A60;color:white;">
+        <h3 style="color:white;">📝 Quick To-Do</h3>
+        <div class="sh-sub" id="todoProg" style="color:#C4B8E8;">Loading...</div>
+      </div>
+      <div class="sidebar-body">
+        <div id="todoList"></div>
+        <div class="add-row">
+          <input type="text" id="newTodoInput" placeholder="Add task..." onkeydown="if(event.key==='Enter')addTodo()">
+          <button onclick="addTodo()" style="background:#3D2A60;color:white;">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ─────────────────────────────────────────────
+// DATA DEFINITIONS
+// ─────────────────────────────────────────────
+const DAYS_FULL = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const DAYS_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat','Sun²'];
+
+const DRINKS = [
+  {id:'banana_shake', name:'🍌 Banana Shake', cal:220, protein:8},
+  {id:'mango_shake', name:'🥭 Mango Shake', cal:240, protein:7},
+  {id:'cold_coffee', name:'☕ Cold Coffee', cal:160, protein:5},
+  {id:'hot_coffee', name:'☕ Hot Coffee', cal:60, protein:2},
+  {id:'tea', name:'🍵 Tea', cal:40, protein:1},
+  {id:'milk', name:'🥛 Milk', cal:150, protein:8},
+];
+
+const SNACKS = [
+  {id:'makhana', name:'🌾 Makhana', cal:70, protein:3},
+  {id:'kaju', name:'🪙 Kaju', cal:90, protein:3},
+  {id:'ladoo', name:'🍬 Dry Fruit Ladoo', cal:120, protein:3},
+  {id:'biscuits', name:'🍪 Biscuits', cal:100, protein:2},
+  {id:'chips', name:'🥔 Chips', cal:130, protein:2},
+];
+
+// type: 'veg' | 'nonveg' | 'both'
+const MEALS = [
+  // NON-VEG
+  {id:'chicken_rice', name:'Chicken Breast + Rice', type:'nonveg', protein:42, cal:480, carb:48, fat:8, note:'Air-fried marinated breast, steamed basmati', prep:['Marinate chicken in curd+spices (can do night before)','Air fry at 200°C for 18 min fresh','Pressure cook basmati rice']},
+  {id:'chicken_roti', name:'Chicken Breast + Chapati', type:'nonveg', protein:38, cal:420, carb:36, fat:9, note:'Punjabi dry-style chicken with 2-3 chapatis', prep:['Marinate chicken breast','Air fry / roast chicken','Knead dough, roll and tawa chapatis']},
+  {id:'chicken_roll', name:'Malabar Paratha Chicken Roll', type:'nonveg', protein:34, cal:510, carb:50, fat:14, note:'Shredded chicken breast in flaky paratha roll', prep:['Marinate + air fry chicken breast','Warm Malabar paratha on tawa','Shred chicken, roll with onion + chutney']},
+  {id:'seekh_roll', name:'Seekh Kebab Paratha Roll', type:'nonveg', protein:36, cal:490, carb:48, fat:13, note:'Minced chicken seekh in paratha with mint chutney', prep:['Mix mince with ginger-garlic+spices+onion','Shape on skewer, air fry / grill','Assemble in warm paratha']},
+  {id:'egg_rice', name:'Egg Fried Rice', type:'nonveg', protein:18, cal:410, carb:54, fat:10, note:'3 eggs, leftover rice, high-heat stir fry', prep:['Use day-old refrigerated rice (cook in advance)','Beat 3 eggs','High-heat wok fry with soy + masala']},
+  {id:'egg_daal', name:'Eggs + Yellow Daal', type:'nonveg', protein:22, cal:380, carb:36, fat:10, note:'2 fried/boiled eggs with moong/toor daal', prep:['Use pre-made daal','Boil eggs (prep batch in advance)','Quick tadka: jeera + hing + red chilli']},
+  {id:'chicken_daal', name:'Chicken Breast + Yellow Daal', type:'nonveg', protein:45, cal:500, carb:38, fat:9, note:'High protein double combo', prep:['Air fry marinated chicken','Use pre-made onion-tomato masala for daal','Pressure cook daal, finish with tadka']},
+  {id:'spaghetti_chicken', name:'Spaghetti + Chicken', type:'nonveg', protein:32, cal:520, carb:62, fat:10, note:'Spiced tomato sauce with chicken pieces', prep:['Boil spaghetti, keep al dente','Dice and sauté chicken with onion-tomato-spices','Toss together, top with coriander']},
+  // VEG
+  {id:'rajma_rice', name:'Rajma Chawal', type:'veg', protein:18, cal:480, carb:72, fat:5, note:'Classic Punjabi rajma with steamed basmati', prep:['Soak rajma 8-12 hrs (do night before)','Pressure cook 5-6 whistles','Punjabi tadka: onion-tomato-masala']},
+  {id:'kale_chole', name:'Kale Chole + Rice', type:'veg', protein:16, cal:470, carb:70, fat:6, note:'Black chickpea curry, rich and earthy', prep:['Soak kala chana overnight','Pressure cook 6-7 whistles','Deep Punjabi masala — amchur essential']},
+  {id:'white_chole', name:'White Chole + Roti', type:'veg', protein:14, cal:440, carb:60, fat:7, note:'With 2-3 chapatis', prep:['Soak white kabuli chana overnight','Boil + make masala with tea bag for colour','Serve with hot tawa roti']},
+  {id:'yellow_daal', name:'Yellow Daal + Rice / Roti', type:'veg', protein:14, cal:380, carb:52, fat:6, note:'Moong/toor daal, Punjabi tadka', prep:['Pre-made onion-tomato base ready','Pressure cook daal 3-4 whistles','Tempering: ghee + jeera + hing + red chilli + garlic']},
+  {id:'ghiya_chana', name:'Ghiya Chane Ki Daal + Roti', type:'veg', protein:15, cal:370, carb:50, fat:6, note:'Bottle gourd with chana daal — light and nourishing', prep:['Peel + cube ghiya','Soak chana daal 30 min','Cook together with onion-tomato masala']},
+  {id:'sambhar_idli', name:'Sambar + Idli (4 pcs)', type:'veg', protein:10, cal:340, carb:58, fat:4, note:'South Indian comfort night', prep:['Soak + ferment idli batter night before','Make toor daal sambar with veggies','Steam idlis 12-14 min']},
+  {id:'baingan_bharta', name:'Baingan Ka Bharta + Roti', type:'veg', protein:6, cal:320, carb:42, fat:8, note:'Flame-roasted eggplant mash, Punjabi style', prep:['Roast whole baingan directly on flame till charred','Peel + mash while warm','Tadka: onion + tomato + ginger-garlic + masala']},
+  {id:'pasta_veg', name:'Punjabi Masala Pasta', type:'veg', protein:12, cal:440, carb:68, fat:8, note:'Spiced tomato pasta — a family favourite', prep:['Boil pasta till al dente','Make spiced onion-tomato sauce','Toss, add coriander and lemon']},
+  {id:'macaroni', name:'Masala Macaroni', type:'veg', protein:10, cal:360, carb:58, fat:7, note:'Quick snack-style light meal', prep:['Boil macaroni','Simple tadka: onion + tomato + masala','Top with cheese optional']},
+  // BOTH
+  {id:'fried_rice_any', name:'Fried Rice (Veg or Egg)', type:'both', protein:14, cal:400, carb:56, fat:9, note:'Adaptable — add eggs for protein boost', prep:['Use pre-cooked refrigerated rice','Veg: mixed veggies + soy / Egg: beat 3 eggs','High heat essential']},
+];
+
+const OUTSIDE_FOOD_ITEMS = [
+  {id:'burger', name:'🍔 Burgers'},
+  {id:'pizza', name:'🍕 Pizza'},
+  {id:'mandi', name:'🍖 Al Faham Mandi'},
+  {id:'shwarma', name:'🥙 Shwarma'},
+  {id:'anything', name:'🍽 Anything Goes'},
+];
+
+const TRIVANDRUM_RESTAURANTS = [
+  {name:'Zam Zam Restaurant', area:'Chalai', specialty:'Al Faham Chicken, Mandi Rice, Arabian Grills'},
+  {name:'Hotel Sajnas', area:'Thampanoor', specialty:'North Indian Curries, Butter Chicken, Naan'},
+  {name:'Arya Nivas', area:'Thampanoor', specialty:'Punjabi thali, Dal Makhani, Paneer dishes'},
+  {name:'Hotel Pathans', area:'MG Road', specialty:'Grilled Chicken, Shwarma, Arabian platters'},
+  {name:'Barbeque Nation', area:'Kesavadasapuram', specialty:'Unlimited BBQ, North Indian, Chicken grills'},
+  {name:'Kabab Studio', area:'Pattom', specialty:'Seekh Kebab, Grilled Chicken, Rumali Roti'},
+];
+
+const WEEKLY_GROCERY = [
+  {name:'Chicken Breast (boneless)', qty:'1 kg', cat:'Protein'},
+  {name:'Eggs', qty:'12 pcs', cat:'Protein'},
+  {name:'Onions', qty:'1 kg', cat:'Vegetables'},
+  {name:'Tomatoes', qty:'500g', cat:'Vegetables'},
+  {name:'Ginger (fresh)', qty:'100g', cat:'Vegetables'},
+  {name:'Garlic', qty:'2 heads', cat:'Vegetables'},
+  {name:'Green Chillies', qty:'50g', cat:'Vegetables'},
+  {name:'Fresh Coriander', qty:'1 bunch', cat:'Vegetables'},
+  {name:'Basmati Rice', qty:'1 kg', cat:'Staples'},
+  {name:'Atta (wheat flour)', qty:'2 kg', cat:'Staples'},
+  {name:'Toor / Moong Daal', qty:'500g', cat:'Daals'},
+  {name:'Rajma', qty:'250g', cat:'Daals'},
+  {name:'Kale Chole', qty:'250g', cat:'Daals'},
+  {name:'Curd / Dahi', qty:'500g', cat:'Dairy'},
+  {name:'Milk', qty:'1 litre', cat:'Dairy'},
+  {name:'Makhana', qty:'200g', cat:'Snacks'},
+  {name:'Kaju (Cashews)', qty:'100g', cat:'Snacks'},
+  {name:'Dry Fruit Ladoo', qty:'6 pcs', cat:'Snacks'},
+  {name:'Malabar Paratha (frozen)', qty:'1 pack', cat:'Frozen'},
+  {name:'Bananas', qty:'6 pcs', cat:'Fruits'},
+  {name:'Mangoes / Mango Pulp', qty:'as available', cat:'Fruits'},
+  {name:'Refined Oil / Ghee', qty:'500ml', cat:'Pantry'},
+  {name:'Red Chilli Powder', qty:'refill if low', cat:'Spices'},
+  {name:'Coriander Powder', qty:'refill if low', cat:'Spices'},
+  {name:'Garam Masala', qty:'refill if low', cat:'Spices'},
+  {name:'Haldi (Turmeric)', qty:'refill if low', cat:'Spices'},
+  {name:'Cumin Seeds', qty:'refill if low', cat:'Spices'},
+  {name:'Amchur Powder', qty:'refill if low', cat:'Spices'},
+];
+
+const DEFAULT_TODOS = [
+  'Soak rajma / chole the night before',
+  'Prepare ginger-garlic paste batch (Sunday)',
+  'Cook onion-tomato masala base for the week',
+  'Marinate chicken before cooking day',
+  'Boil 6 eggs — store unpeeled in fridge',
+  'Check Malabar parathas stock in freezer',
+  'Refill masala dabbas',
+  'Order groceries before Thursday',
+];
+
+const COMPLIMENTS = [
+  "Meenakshi's cooking is ✨ magic on a plate. Every bite is love.",
+  "No restaurant in the world beats this kitchen. Period. 💛",
+  "The aroma alone is worth coming home for. Thank you, Meenu! 🏠",
+  "You make everyday meals extraordinary. So grateful for you! 🙏",
+  "Best chef in the whole of Trivandrum — and she's all mine! 😍",
+  "This food is made with so much love, I can taste it in every bite. 💖",
+  "Ghar ka khana, Meenakshi ka haath — sab se best combination! 👌",
+];
+
+// ─────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────
+function defaultState() {
+  return {
+    morning: { drink: 'tea', snacks: ['makhana','kaju'] },
+    week: Array.from({length:8}, (_,i) => ({
+      mealId: ['rajma_rice','chicken_rice','yellow_daal','chicken_roti','ghiya_chana','chicken_roll','egg_rice','rajma_rice'][i],
+      outside: false,
+      outsideType: 'dineout',
+      outsideFoodId: 'mandi',
+      lunchType: 'leftovers', // 'leftovers' | 'canteen'
+    })),
+    grocery: WEEKLY_GROCERY.map((g,i)=>({...g,id:i,checked:false})),
+    customGrocery: [],
+    todos: DEFAULT_TODOS.map((t,i)=>({id:i,text:t,done:false})),
+    groceryTab: 'weekly',
+  };
+}
+
+let STATE = defaultState();
+let activeDay = null;
+let gTabActive = 'weekly';
+let DB = null; // Firebase DB ref
+let dbRef = null;
+let isSyncing = false;
+
+// ─────────────────────────────────────────────
+// FIREBASE
+// ─────────────────────────────────────────────
+function connectFirebase() {
+  const url = document.getElementById('fbUrl').value.trim().replace(/\/+$/, '');
+  document.getElementById('setupErr').style.display = 'none';
+  if (!url || (!url.includes('firebaseio.com') && !url.includes('firebasedatabase.app'))) {
+    document.getElementById('setupErr').style.display = 'block';
+    document.getElementById('setupErr').textContent = '❌ Invalid URL. Should contain firebaseio.com or firebasedatabase.app';
+    return;
+  }
+  localStorage.setItem('ghkk_fb_url', url);
+  const hhName = document.getElementById('hhName').value.trim() || 'Anuj & Meenakshi';
+  localStorage.setItem('ghkk_hh', hhName);
+  initFirebase(url, hhName);
+}
+
+function initFirebase(url, hhName) {
+  document.getElementById('hhLabel').textContent = (hhName || 'Anuj & Meenakshi') + ' · Weekly Meal Planner';
+  document.getElementById('setupScreen').style.display = 'none';
+  setSyncStatus('connecting');
+
+  // Load Firebase SDK dynamically
+  const script1 = document.createElement('script');
+  script1.src = 'https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-app-compat.min.js';
+  script1.onload = () => {
+    const script2 = document.createElement('script');
+    script2.src = 'https://cdnjs.cloudflare.com/ajax/libs/firebase/9.23.0/firebase-database-compat.min.js';
+    script2.onload = () => {
+      try {
+        const app = firebase.initializeApp({ databaseURL: url }, 'ghkk_' + Date.now());
+        DB = firebase.database(app);
+        dbRef = DB.ref('ghkk/state');
+        // Listen for remote changes
+        dbRef.on('value', snap => {
+          const val = snap.val();
+          if (val && !isSyncing) {
+            STATE = val;
+            renderAll();
+            if (activeDay !== null) renderDetail(activeDay);
+          }
+          setSyncStatus('live');
+        }, err => {
+          setSyncStatus('error');
+          // Show setup screen again with specific error
+          document.getElementById('setupScreen').style.display = 'flex';
+          const errEl = document.getElementById('setupErr');
+          errEl.style.display = 'block';
+          errEl.textContent = '❌ Connected but access denied. Fix Rules in Firebase Console: set .read and .write to true. Error: ' + err.code;
+        });
+        showToast('🔥 Firebase connected! Syncing in real time.');
+      } catch(e) {
+        setSyncStatus('error');
+        document.getElementById('setupScreen').style.display = 'flex';
+        const errEl = document.getElementById('setupErr');
+        errEl.style.display = 'block';
+        errEl.textContent = '❌ Firebase error: ' + e.message;
+      }
+    };
+    document.head.appendChild(script2);
+  };
+  document.head.appendChild(script1);
+}
+
+function pushToFirebase() {
+  if (!dbRef) return;
+  isSyncing = true;
+  dbRef.set(STATE).then(() => {
+    isSyncing = false;
+  }).catch(e => {
+    isSyncing = false;
+    console.warn('Firebase write failed', e);
+  });
+}
+
+function setSyncStatus(status) {
+  const dot = document.getElementById('syncDot');
+  const lbl = document.getElementById('syncLabel');
+  if (status === 'live') { dot.className = 'sync-dot live'; lbl.textContent = 'Live Synced'; }
+  else if (status === 'connecting') { dot.className = 'sync-dot'; dot.style.background = '#F5A94E'; lbl.textContent = 'Connecting...'; }
+  else if (status === 'error') { dot.className = 'sync-dot'; dot.style.background = '#E05040'; lbl.textContent = 'Sync Error'; }
+  else { dot.className = 'sync-dot'; lbl.textContent = 'Local Only'; }
+}
+
+function skipSetup() {
+  document.getElementById('setupScreen').style.display = 'none';
+  loadLocal();
+  renderAll();
+  setSyncStatus('local');
+}
+
+function showSetup() {
+  document.getElementById('setupScreen').style.display = 'flex';
+}
+
+// ─────────────────────────────────────────────
+// LOCAL STORAGE FALLBACK
+// ─────────────────────────────────────────────
+function saveLocal() {
+  localStorage.setItem('ghkk_state_v3', JSON.stringify(STATE));
+  pushToFirebase();
+}
+
+function loadLocal() {
+  try {
+    const s = localStorage.getItem('ghkk_state_v3');
+    if (s) STATE = JSON.parse(s);
+  } catch(e) {}
+}
+
+// ─────────────────────────────────────────────
+// HELPERS
+// ─────────────────────────────────────────────
+function getMeal(id) { return MEALS.find(m => m.id === id) || MEALS[0]; }
+function isTuesVegOnly(d) { return d === 2; } // day index 2 = Tuesday
+
+function getMealDisplayType(meal, dayIdx) {
+  if (isTuesVegOnly(dayIdx) || meal.type === 'veg') return 'veg';
+  if (meal.type === 'nonveg') return 'nonveg';
+  return 'both';
+}
+
+const COMPLIMENT_IDX = Math.floor(Math.random() * COMPLIMENTS.length);
+
+// ─────────────────────────────────────────────
+// MORNING
+// ─────────────────────────────────────────────
+function renderMorning() {
+  const dp = document.getElementById('drinkPills');
+  const sp = document.getElementById('snackPills');
+  dp.innerHTML = DRINKS.map(d =>
+    `<div class="morning-pill ${STATE.morning.drink === d.id ? 'selected' : ''}" onclick="selectDrink('${d.id}')">${d.name}</div>`
+  ).join('');
+  sp.innerHTML = SNACKS.map(s =>
+    `<div class="morning-pill veg-pill ${(STATE.morning.snacks||[]).includes(s.id) ? 'selected' : ''}" onclick="toggleSnack('${s.id}')">${s.name}</div>`
+  ).join('');
+  updateMorningMacros();
+}
+
+function updateMorningMacros() {
+  const drink = DRINKS.find(d => d.id === STATE.morning.drink) || DRINKS[4];
+  let cal = drink.cal, prot = drink.protein;
+  (STATE.morning.snacks||[]).forEach(sid => {
+    const s = SNACKS.find(x => x.id === sid);
+    if (s) { cal += s.cal; prot += s.protein; }
+  });
+  document.getElementById('mornCal').textContent = '~' + cal;
+  document.getElementById('mornProt').textContent = '~' + prot + 'g';
+}
+
+function selectDrink(id) {
+  STATE.morning.drink = id;
+  saveLocal();
+  renderMorning();
+  showToast('Drink updated for both ☕');
+}
+
+function toggleSnack(id) {
+  if (!STATE.morning.snacks) STATE.morning.snacks = [];
+  const idx = STATE.morning.snacks.indexOf(id);
+  if (idx > -1) STATE.morning.snacks.splice(idx, 1);
+  else STATE.morning.snacks.push(id);
+  saveLocal();
+  renderMorning();
+}
+
+// ─────────────────────────────────────────────
+// WEEK GRID
+// ─────────────────────────────────────────────
+function renderWeekGrid() {
+  const grid = document.getElementById('weekGrid');
+  grid.innerHTML = '';
+  for (let d = 0; d < 8; d++) {
+    const dayData = STATE.week[d] || {};
+    const outside = dayData.outside;
+    const meal = getMeal(dayData.mealId);
+    const mtype = isTuesVegOnly(d) ? 'veg' : meal.type;
+    const barClass = outside ? 'bar-out' : mtype === 'veg' ? 'bar-veg' : mtype === 'nonveg' ? 'bar-nonveg' : 'bar-both';
+    const badgeClass = outside ? 'badge-out' : mtype === 'veg' ? 'badge-veg' : mtype === 'nonveg' ? 'badge-nonveg' : 'badge-both';
+    const badgeText = outside ? 'Out' : mtype === 'veg' ? 'Veg' : mtype === 'nonveg' ? 'Non-Veg' : 'Any';
+
+    // Lunch = previous day's dinner (or canteen if prev day was outside)
+    let lunchText = '—';
+    if (d > 0) {
+      const prev = STATE.week[d-1] || {};
+      if (prev.lunchType === 'canteen') lunchText = '🏢 Office Canteen';
+      else if (prev.outside) lunchText = '🏢 Office Canteen';
+      else lunchText = getMeal(prev.mealId).name;
+    }
+
+    const card = document.createElement('div');
+    card.className = 'day-card' + (activeDay === d ? ' active-day' : '');
+    card.innerHTML = `
+      <div class="day-top-bar ${barClass}"></div>
+      <div class="day-header">
+        <span class="day-name">${DAYS_SHORT[d]}</span>
+        <span class="day-badge ${badgeClass}">${badgeText}</span>
+      </div>
+      <div class="day-body">
+        <div class="meal-slot">
+          <div class="meal-type-lbl">Dinner</div>
+          <div class="meal-name-sm">${outside ? '🌙 ' + (dayData.outsideType === 'dineout' ? 'Dine Out' : 'Order In') : meal.name}</div>
+          ${!outside ? `<div class="meal-protein-sm">~${meal.protein}g protein</div><div class="meal-cal-sm">~${meal.cal} kcal</div>` : '<div class="meal-cal-sm" style="color:var(--purple);">Night off! 🎉</div>'}
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type-lbl">Tmrw Lunch</div>
+          <div class="meal-name-sm" style="font-size:10px;color:var(--charcoal-light);">${lunchText}</div>
+        </div>
+        <div class="love-note">💛 I love you, Meenakshi!</div>
+      </div>
+    `;
+    card.onclick = () => selectDay(d);
+    grid.appendChild(card);
+  }
+}
+
+// ─────────────────────────────────────────────
+// DAY DETAIL
+// ─────────────────────────────────────────────
+function selectDay(d) {
+  activeDay = d;
+  renderWeekGrid();
+  renderDetail(d);
+}
+
+function renderDetail(d) {
+  const dayData = STATE.week[d] || {};
+  const outside = dayData.outside;
+  const meal = getMeal(dayData.mealId);
+  const isVegDay = isTuesVegOnly(d);
+  const mtype = isVegDay ? 'veg' : meal.type;
+
+  // macros
+  const drink = DRINKS.find(x => x.id === STATE.morning.drink) || DRINKS[4];
+  let mornCal = drink.cal, mornProt = drink.protein;
+  (STATE.morning.snacks||[]).forEach(sid => {
+    const s = SNACKS.find(x => x.id === sid); if(s){mornCal+=s.cal;mornProt+=s.protein;}
+  });
+  const totalCal = outside ? mornCal : meal.cal + mornCal;
+  const totalProt = outside ? mornProt : meal.protein + mornProt;
+
+  // prev day lunch
+  const prevData = d > 0 ? (STATE.week[d-1] || {}) : null;
+  const prevMeal = prevData ? getMeal(prevData.mealId) : null;
+  const prevOutside = prevData ? prevData.outside : false;
+
+  // compliment
+  const comp = COMPLIMENTS[d % COMPLIMENTS.length];
+
+  // meal picker
+  const availMeals = isVegDay ? MEALS.filter(m => m.type === 'veg') : MEALS;
+  const mealOptHTML = availMeals.map(m => {
+    const tag = m.type === 'veg' ? '<span class="opt-tag tag-v">V</span>' : m.type === 'nonveg' ? '<span class="opt-tag tag-n">NV</span>' : '<span class="opt-tag tag-b">V+NV</span>';
+    const isV = m.type === 'veg';
+    return `<button class="meal-option-btn ${isV ? 'veg-opt' : ''} ${!outside && dayData.mealId === m.id ? 'sel' : ''}" onclick="setMeal(${d},'${m.id}')">${m.name}${tag}<div class="opt-macro">${m.protein}g P · ${m.cal} kcal</div></button>`;
+  }).join('');
+
+  // outside food
+  const outItemsHTML = OUTSIDE_FOOD_ITEMS.map(f =>
+    `<button class="food-item-btn ${dayData.outsideFoodId === f.id && outside ? 'sel' : ''}" onclick="setOutsideFood(${d},'${f.id}')">${f.name}</button>`
+  ).join('');
+
+  const restHTML = TRIVANDRUM_RESTAURANTS.map(r =>
+    `<div class="restaurant-item"><div class="rest-dot"></div><div class="rest-info"><strong>${r.name}</strong><span>${r.area} — ${r.specialty}</span></div></div>`
+  ).join('');
+
+  // lunch type for next day
+  const lunchTypeHTML = d < 7 ? `
+    <div class="detail-section">
+      <div class="detail-sec-title">🥡 Tomorrow's Lunch (Update)</div>
+      <div class="lunch-option-row">
+        <button class="lunch-opt-btn ${(STATE.week[d]||{}).lunchType !== 'canteen' && !outside ? 'sel' : ''}" onclick="setLunchType(${d},'leftovers')">🍱 Leftovers from Tonight</button>
+        <button class="lunch-opt-btn ${(STATE.week[d]||{}).lunchType === 'canteen' || outside ? 'sel' : ''}" onclick="setLunchType(${d},'canteen')">🏢 Office Canteen</button>
+      </div>
+    </div>
+  ` : '';
+
+  document.getElementById('detailContent').innerHTML = `
+    <div class="detail-header">
+      <div class="detail-day-title">${DAYS_FULL[d]}</div>
+      <div class="detail-badges">
+        ${isVegDay ? '<span class="day-badge badge-veg">🌿 Veg Only (Tuesday)</span>' : ''}
+        ${outside ? '<span class="day-badge badge-out">🌙 Outside Food Night</span>' : ''}
+        ${!isVegDay && !outside ? '<span class="day-badge badge-both">All meal types available</span>' : ''}
+      </div>
+    </div>
+    <div class="detail-body">
+
+      <div class="macro-strip">
+        <div class="macro-box"><div class="macro-box-val">${outside ? '~'+mornCal : '~'+totalCal}</div><div class="macro-box-lbl">Total kcal/day</div></div>
+        <div class="macro-box hi"><div class="macro-box-val">${outside ? '~'+mornProt+'g' : '~'+totalProt+'g'}</div><div class="macro-box-lbl">Total Protein</div></div>
+        <div class="macro-box"><div class="macro-box-val">${outside ? '—' : '~'+meal.carb+'g'}</div><div class="macro-box-lbl">Carbs (dinner)</div></div>
+        <div class="macro-box"><div class="macro-box-val">${outside ? '—' : '~'+meal.fat+'g'}</div><div class="macro-box-lbl">Fat (dinner)</div></div>
+      </div>
+
+      ${!outside ? `
+      <div class="detail-section">
+        <div class="detail-sec-title">🍽 Tonight's Dinner</div>
+        <div class="meal-detail-row">
+          <div class="meal-detail-name">${meal.name}
+            <span class="opt-tag ${mtype==='veg'?'tag-v':mtype==='nonveg'?'tag-n':'tag-b'}" style="font-size:10px;">${mtype==='veg'?'Veg Only':mtype==='nonveg'?'Non-Veg':'Veg + Non-Veg'}</span>
+          </div>
+          <div class="meal-detail-note">${meal.note}</div>
+          <div class="chip-row">
+            <span class="chip chip-p">🥩 ${meal.protein}g protein</span>
+            <span class="chip chip-c">🔥 ${meal.cal} kcal</span>
+            <span class="chip chip-carb">🌾 ${meal.carb}g carbs</span>
+            <span class="chip chip-fat">🫒 ${meal.fat}g fat</span>
+          </div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-sec-title">🥄 Prep Steps (Before Evening Cooking)</div>
+        ${meal.prep.map(p=>`<div class="prep-item"><div class="prep-dot ${mtype==='veg'?'g':''}"></div><div>${p}</div></div>`).join('')}
+      </div>
+      ` : `
+      <div class="outside-section">
+        <div class="outside-title">🌙 Outside Food — Night Off for Meenakshi! 🎉</div>
+        <div class="outside-sub">No cooking tonight. Choose your vibe:</div>
+        <div class="outside-opts">
+          <button class="outside-opt-btn ${dayData.outsideType==='dineout'?'sel':''}" onclick="setOutsideType(${d},'dineout')">🚗 Dine Out</button>
+          <button class="outside-opt-btn ${dayData.outsideType==='order'?'sel':''}" onclick="setOutsideType(${d},'order')">📱 Order In</button>
+        </div>
+        <div style="font-size:11px;color:var(--charcoal-light);margin-bottom:6px;">What are we having?</div>
+        <div class="food-item-opts">${outItemsHTML}</div>
+        ${dayData.outsideType === 'dineout' ? `
+          <div style="margin-top:10px;">
+            <div style="font-size:11px;font-weight:600;color:var(--purple);margin-bottom:6px;">🗺 Great spots in Trivandrum</div>
+            <div class="restaurant-list">${restHTML}</div>
+          </div>
+        ` : `
+          <div style="margin-top:10px;background:rgba(91,63,160,.06);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--charcoal-mid);">
+            📱 Order from Zomato/Swiggy — search for Al Faham, Shwarma, or your choice above. Enjoy!
+          </div>
+        `}
+      </div>
+      `}
+
+      ${prevMeal && d > 0 ? `
+      <div class="detail-section">
+        <div class="detail-sec-title">🥡 Office Lunch Today (From ${DAYS_SHORT[d-1]})</div>
+        <div class="meal-detail-row" style="opacity:.75;">
+          ${prevOutside || (prevData||{}).lunchType === 'canteen' 
+            ? `<div class="meal-detail-name">🏢 Office Canteen</div><div class="meal-detail-note">Outside food / canteen today for lunch</div>`
+            : `<div class="meal-detail-name">${prevMeal.name}</div><div class="chip-row"><span class="chip chip-p">🥩 ${prevMeal.protein}g protein</span><span class="chip chip-c">🔥 ${prevMeal.cal} kcal</span></div>`
+          }
+        </div>
+      </div>
+      ` : ''}
+
+      ${lunchTypeHTML}
+
+      <div class="detail-section">
+        <div class="detail-sec-title">✏️ Change Tonight's Dinner</div>
+        <div style="margin-bottom:8px;">
+          <button class="outside-opt-btn ${outside?'sel':''}" onclick="toggleOutside(${d})" style="margin-right:6px;">${outside ? '✓ Outside Food ON — click to cook at home' : '🌙 Switch to Outside Food'}</button>
+        </div>
+        ${!outside ? `<div class="meal-picker-grid">${mealOptHTML}</div>` : ''}
+      </div>
+
+      <div class="compliment-card">
+        <div class="compliment-heart">💛</div>
+        <div class="compliment-text">${comp}</div>
+        <div class="compliment-love">— Love you always, Meenakshi! ❤️ — Anuj</div>
+      </div>
+
+    </div>
+  `;
+}
+
+// ─────────────────────────────────────────────
+// DAY ACTIONS
+// ─────────────────────────────────────────────
+function setMeal(d, mealId) {
+  if (!STATE.week[d]) STATE.week[d] = {};
+  STATE.week[d].mealId = mealId;
+  STATE.week[d].outside = false;
+  STATE.week[d].lunchType = 'leftovers';
+  saveLocal(); renderWeekGrid(); renderDetail(d);
+  showToast('Meal updated! 🍛 Syncing...');
+}
+
+function toggleOutside(d) {
+  if (!STATE.week[d]) STATE.week[d] = {};
+  STATE.week[d].outside = !STATE.week[d].outside;
+  if (STATE.week[d].outside) {
+    STATE.week[d].outsideType = 'dineout';
+    STATE.week[d].outsideFoodId = 'mandi';
+    STATE.week[d].lunchType = 'canteen';
+  } else {
+    STATE.week[d].lunchType = 'leftovers';
+  }
+  saveLocal(); renderWeekGrid(); renderDetail(d);
+  showToast(STATE.week[d].outside ? '🌙 Outside food night! Meenakshi gets a break!' : '🍳 Back to home cooking!');
+}
+
+function setOutsideType(d, type) {
+  if (!STATE.week[d]) STATE.week[d] = {};
+  STATE.week[d].outsideType = type;
+  saveLocal(); renderDetail(d);
+}
+
+function setOutsideFood(d, foodId) {
+  if (!STATE.week[d]) STATE.week[d] = {};
+  STATE.week[d].outsideFoodId = foodId;
+  saveLocal(); renderDetail(d);
+  showToast('Food choice updated! 🍽');
+}
+
+function setLunchType(d, type) {
+  if (!STATE.week[d]) STATE.week[d] = {};
+  STATE.week[d].lunchType = type;
+  saveLocal(); renderWeekGrid(); renderDetail(d);
+  showToast(type === 'canteen' ? '🏢 Lunch: Office Canteen' : '🍱 Lunch: Leftovers');
+}
+
+// ─────────────────────────────────────────────
+// GROCERY
+// ─────────────────────────────────────────────
+function gTab(tab) {
+  gTabActive = tab;
+  document.getElementById('gtab-weekly').className = 'tab-btn' + (tab==='weekly'?' active':'');
+  document.getElementById('gtab-custom').className = 'tab-btn' + (tab==='custom'?' active':'');
+  document.getElementById('addGrocRow').style.display = tab==='custom'?'flex':'none';
+  renderGrocery();
+}
+
+function renderGrocery() {
+  const list = document.getElementById('groceryList');
+  const prog = document.getElementById('groceryProg');
+  const items = gTabActive === 'weekly' ? (STATE.grocery||[]) : (STATE.customGrocery||[]);
+  const done = items.filter(g=>g.checked).length;
+  prog.textContent = `${done}/${items.length} checked`;
+  list.innerHTML = items.map((g,i) => `
+    <div class="grocery-item" onclick="${gTabActive==='weekly'?'toggleGroc':'toggleCGroc'}(${i})">
+      <div class="g-check ${g.checked?'done':''}"></div>
+      <span class="g-name ${g.checked?'done':''}">${g.name}</span>
+      <span class="g-qty">${g.qty||''}</span>
+    </div>
+  `).join('');
+}
+
+function toggleGroc(i) { STATE.grocery[i].checked=!STATE.grocery[i].checked; saveLocal(); renderGrocery(); }
+function toggleCGroc(i) { STATE.customGrocery[i].checked=!STATE.customGrocery[i].checked; saveLocal(); renderGrocery(); }
+function addGroc() {
+  const input = document.getElementById('newGrocInput');
+  const val = input.value.trim(); if(!val) return;
+  const parts = val.split(' - ');
+  STATE.customGrocery.push({name:parts[0],qty:parts[1]||'',checked:false});
+  input.value=''; saveLocal(); renderGrocery();
+}
+function clearGrocDone() {
+  if(gTabActive==='weekly') STATE.grocery.forEach(g=>g.checked=false);
+  else STATE.customGrocery = STATE.customGrocery.filter(g=>!g.checked);
+  saveLocal(); renderGrocery(); showToast('Cleared ✓');
+}
+
+// ─────────────────────────────────────────────
+// TODO
+// ─────────────────────────────────────────────
+function renderTodo() {
+  const list = document.getElementById('todoList');
+  const prog = document.getElementById('todoProg');
+  const todos = STATE.todos||[];
+  prog.textContent = `${todos.filter(t=>t.done).length}/${todos.length} done`;
+  list.innerHTML = todos.map((t,i)=>`
+    <div class="todo-item">
+      <div class="g-check ${t.done?'done':''}" onclick="toggleTodo(${i})"></div>
+      <span class="todo-text ${t.done?'done':''}" onclick="toggleTodo(${i})">${t.text}</span>
+      <button class="todo-del" onclick="delTodo(${i})">✕</button>
+    </div>
+  `).join('');
+}
+function toggleTodo(i){STATE.todos[i].done=!STATE.todos[i].done;saveLocal();renderTodo();}
+function delTodo(i){STATE.todos.splice(i,1);saveLocal();renderTodo();}
+function addTodo(){
+  const input=document.getElementById('newTodoInput');
+  const val=input.value.trim();if(!val)return;
+  STATE.todos.push({id:Date.now(),text:val,done:false});
+  input.value='';saveLocal();renderTodo();showToast('Task added ✓');
+}
+
+// ─────────────────────────────────────────────
+// MISC
+// ─────────────────────────────────────────────
+function resetAll(){
+  if(!confirm('Reset the whole week to defaults?')) return;
+  STATE = defaultState(); activeDay=null;
+  saveLocal(); renderAll();
+  document.getElementById('detailContent').innerHTML=`<div style="padding:36px;text-align:center;color:var(--charcoal-light);"><div style="font-size:36px;margin-bottom:10px;">👆</div><div style="font-size:14px;">Click any day to get started</div></div>`;
+  showToast('Reset done ✓');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+function renderAll(){
+  renderMorning();
+  renderWeekGrid();
+  renderGrocery();
+  renderTodo();
+}
+
+// ─────────────────────────────────────────────
+// BOOT
+// ─────────────────────────────────────────────
+(function boot() {
+  const savedUrl = localStorage.getItem('ghkk_fb_url');
+  const savedHh = localStorage.getItem('ghkk_hh') || 'Anuj & Meenakshi';
+  loadLocal();
+  renderAll();
+  if (savedUrl) {
+    document.getElementById('fbUrl').value = savedUrl;
+    document.getElementById('hhName').value = savedHh;
+    initFirebase(savedUrl, savedHh);
+  }
+})();
+</script>
+</body>
+</html>
