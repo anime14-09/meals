@@ -235,8 +235,70 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:va
 .leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--charcoal-mid);}
 .leg-dot{width:8px;height:8px;border-radius:50%;}
 
+/* DAILY TOTAL BAR */
+.day-total-bar{background:linear-gradient(135deg,#1A1208 0%,#2E1C0A 100%);border-radius:var(--radius);padding:16px 20px;margin-bottom:18px;border:1px solid rgba(232,118,10,.25);}
+.day-total-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--saffron-mid);margin-bottom:12px;}
+.day-total-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.day-total-box{text-align:center;}
+.day-total-val{font-size:20px;font-weight:700;color:var(--cream);line-height:1;}
+.day-total-lbl{font-size:9px;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.4);margin-top:3px;}
+.day-total-val.green{color:#4ADE80;}
+.day-total-val.amber{color:var(--saffron-mid);}
+.day-total-val.blue{color:#7DD3FC;}
+.day-total-val.pink{color:#F9A8D4;}
+.day-total-divider{width:1px;background:rgba(255,255,255,.1);margin:0 4px;}
+
+/* CUSTOM MEAL FORM */
+.custom-meal-toggle{width:100%;padding:9px 14px;border:1.5px dashed var(--saffron);border-radius:var(--radius-sm);background:var(--saffron-light);color:var(--saffron);font-size:12px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;margin-bottom:8px;text-align:left;}
+.custom-meal-toggle:hover{background:var(--cream-dark);}
+.custom-meal-form{background:var(--cream);border:1px solid var(--card-border);border-radius:var(--radius-sm);padding:14px;display:none;}
+.custom-meal-form.open{display:block;}
+.cm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.cm-full{grid-column:1/-1;}
+.cm-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--charcoal-light);margin-bottom:4px;}
+.cm-input{width:100%;padding:7px 10px;border:1px solid var(--card-border);border-radius:6px;font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--charcoal);background:var(--white);outline:none;}
+.cm-input:focus{border-color:var(--saffron);}
+.cm-type-row{display:flex;gap:6px;margin-bottom:10px;}
+.cm-type-btn{flex:1;padding:6px;border:1px solid var(--card-border);border-radius:6px;background:var(--white);font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all .18s;font-weight:500;}
+.cm-type-btn.vt:hover,.cm-type-btn.vt.sel{background:var(--olive);color:white;border-color:var(--olive);}
+.cm-type-btn.nvt:hover,.cm-type-btn.nvt.sel{background:var(--saffron);color:white;border-color:var(--saffron);}
+.cm-type-btn.bt:hover,.cm-type-btn.bt.sel{background:var(--charcoal);color:white;border-color:var(--charcoal);}
+.cm-save-btn{width:100%;padding:9px;background:var(--saffron);border:none;border-radius:7px;color:white;font-size:13px;font-weight:600;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;}
+.cm-save-btn:hover{background:var(--turmeric);}
+.custom-meal-badge{display:inline-block;font-size:9px;background:var(--saffron-light);color:var(--saffron);border:1px solid rgba(232,118,10,.3);border-radius:4px;padding:1px 5px;margin-left:4px;font-weight:600;vertical-align:middle;}
+
+/* FRUITS SECTION */
+.fruits-card{background:var(--white);border:1px solid var(--card-border);border-radius:var(--radius);box-shadow:var(--card-shadow);overflow:hidden;}
+.fruits-head{background:linear-gradient(135deg,#1B4D1A 0%,#2E6B2C 100%);padding:12px 16px;}
+.fruits-head h3{font-family:'Cormorant Garamond',serif;color:var(--cream);font-size:16px;margin-bottom:2px;}
+.fruits-head .sh-sub{font-size:11px;color:#9FE1CB;}
+.fruit-row{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--card-border);}
+.fruit-row:last-child{border-bottom:none;}
+.fruit-emoji{font-size:20px;flex-shrink:0;}
+.fruit-info{flex:1;}
+.fruit-name{font-size:13px;font-weight:500;color:var(--charcoal);}
+.fruit-detail{font-size:11px;color:var(--charcoal-light);margin-top:1px;}
+.fruit-macros{text-align:right;font-size:11px;color:var(--protein-color);font-weight:500;}
+
+/* MEAL IDEAS */
+.ideas-card{background:var(--white);border:1px solid var(--card-border);border-radius:var(--radius);box-shadow:var(--card-shadow);overflow:hidden;}
+.ideas-head{background:linear-gradient(135deg,#1E1245 0%,#3D2060 100%);padding:12px 16px;}
+.ideas-head h3{font-family:'Cormorant Garamond',serif;color:var(--cream);font-size:16px;margin-bottom:2px;}
+.ideas-head .sh-sub{font-size:11px;color:#C4B8E8;}
+.idea-item{padding:10px 16px;border-bottom:1px solid var(--card-border);cursor:pointer;transition:background .15s;}
+.idea-item:last-child{border-bottom:none;}
+.idea-item:hover{background:var(--cream);}
+.idea-title{font-size:13px;font-weight:600;color:var(--charcoal);margin-bottom:3px;display:flex;justify-content:space-between;align-items:center;}
+.idea-desc{font-size:11px;color:var(--charcoal-light);line-height:1.5;}
+.idea-chips{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap;}
+.idea-chip{font-size:10px;padding:2px 7px;border-radius:8px;font-weight:500;}
+.ic-time{background:#E0F2FE;color:#0369A1;}
+.ic-p{background:var(--protein-bg);color:var(--protein-color);}
+.ic-easy{background:#FEF3C7;color:#92400E;}
+.use-idea-btn{font-size:10px;padding:3px 8px;background:var(--purple);color:white;border:none;border-radius:6px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;flex-shrink:0;}
+
 @media(max-width:1100px){.main-layout{grid-template-columns:1fr;}.week-grid{grid-template-columns:repeat(4,1fr);}.right-col{display:grid;grid-template-columns:1fr 1fr;}}
-@media(max-width:700px){.week-grid{grid-template-columns:repeat(2,1fr);}.right-col{grid-template-columns:1fr;}.macro-strip{grid-template-columns:repeat(2,1fr);}.header-inner{flex-direction:column;gap:10px;align-items:flex-start;}}
+@media(max-width:700px){.week-grid{grid-template-columns:repeat(2,1fr);}.right-col{grid-template-columns:1fr;}.macro-strip{grid-template-columns:repeat(2,1fr);}.day-total-grid{grid-template-columns:repeat(3,1fr);}.header-inner{flex-direction:column;gap:10px;align-items:flex-start;}}
 </style>
 </head>
 <body>
@@ -399,6 +461,24 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:va
       </div>
     </div>
 
+    <!-- DAILY FRUITS -->
+    <div class="fruits-card">
+      <div class="fruits-head">
+        <h3>🍎 Daily Fruits</h3>
+        <div class="sh-sub">Eat at least 1-2 every day</div>
+      </div>
+      <div class="sidebar-body" id="fruitsList"></div>
+    </div>
+
+    <!-- MEAL IDEAS -->
+    <div class="ideas-card">
+      <div class="ideas-head">
+        <h3>💡 Quick Meal Ideas</h3>
+        <div class="sh-sub">Max protein, min cooking time</div>
+      </div>
+      <div id="ideasList"></div>
+    </div>
+
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -521,6 +601,72 @@ const COMPLIMENTS = [
   "Ghar ka khana, Meenakshi ka haath — sab se best combination! 👌",
 ];
 
+const FRUITS = [
+  {emoji:'🍌', name:'Banana', detail:'1 medium — easy, filling', cal:89, protein:1.1, carb:23, fat:0.3, note:'Best post-workout or morning'},
+  {emoji:'🍎', name:'Apple', detail:'1 medium — fibre-rich', cal:95, protein:0.5, carb:25, fat:0.3, note:'Keeps you full, great anytime'},
+  {emoji:'🍊', name:'Orange / Mosambi', detail:'1 medium — Vitamin C', cal:62, protein:1.2, carb:15, fat:0.2, note:'Immune boost, great after meals'},
+  {emoji:'🍇', name:'Grapes', detail:'Small bunch ~100g', cal:69, protein:0.7, carb:18, fat:0.2, note:'Antioxidants, quick snack'},
+  {emoji:'🥭', name:'Mango (seasonal)', detail:'½ medium — energy dense', cal:99, protein:1.4, carb:25, fat:0.6, note:'Summer energy, high vitamin A'},
+  {emoji:'🍈', name:'Papaya', detail:'1 cup — digestive', cal:55, protein:0.6, carb:14, fat:0.4, note:'Great for gut health'},
+  {emoji:'🍐', name:'Guava (Amrud)', detail:'1 medium — high Vit C', cal:68, protein:2.6, carb:14, fat:1.0, note:'Highest protein fruit — underrated'},
+  {emoji:'🍋', name:'Lemon (in water)', detail:'½ squeezed — detox', cal:8, protein:0.1, carb:2, fat:0.0, note:'Start day with warm lemon water'},
+];
+
+const MEAL_IDEAS = [
+  {
+    title:'Air Fry Chicken Breast Batch',
+    desc:'Marinate 500g chicken Sunday. Air fry all at once 200°C/20 min. Use across 3 meals in the week — rice one day, roti next, roll after.',
+    time:'25 min cook, 0 min Mon-Wed',
+    protein:'42g per serving',
+    easy:'Batch cook',
+    mealId:'chicken_rice'
+  },
+  {
+    title:'Pressure Cooker Daal Batch',
+    desc:'Cook a big batch of yellow daal or rajma. Refrigerate. Reheat with fresh tadka each time — takes 5 min and tastes freshly made.',
+    time:'30 min once, 5 min reuse',
+    protein:'14-18g per serving',
+    easy:'Batch cook',
+    mealId:'yellow_daal'
+  },
+  {
+    title:'Egg Power Meal (10 min)',
+    desc:'3 boiled eggs (pre-boiled) + leftover daal or rice from fridge. Slice eggs, heat daal, done. Highest protein-to-effort ratio.',
+    time:'10 min total',
+    protein:'22g+',
+    easy:'No cooking',
+    mealId:'egg_daal'
+  },
+  {
+    title:'Fried Rice from Yesterday',
+    desc:'Keep rice slightly undercooked. Next evening: high-heat wok, eggs, frozen peas, soy sauce + masala. Ready in 8 min.',
+    time:'8 min',
+    protein:'18g',
+    easy:'Zero prep',
+    mealId:'egg_rice'
+  },
+  {
+    title:'Paratha Roll Assembly',
+    desc:'Frozen Malabar paratha (2 min tawa) + pre-marinated air-fried chicken + raw onion + mint chutney. No dishes. No prep.',
+    time:'12 min',
+    protein:'34g',
+    easy:'Minimal prep',
+    mealId:'chicken_roll'
+  },
+  {
+    title:'Rajma from Freezer',
+    desc:'Soak + pressure cook a large batch on Sunday. Freeze in zip-lock portions. On the day: thaw in microwave, fresh Punjabi tadka, done.',
+    time:'10 min on use day',
+    protein:'18g',
+    easy:'Freeze ahead',
+    mealId:'rajma_rice'
+  },
+];
+
+// Custom meal type state for form
+let customMealType = 'nonveg';
+let customMealFormOpen = false;
+
 // ─────────────────────────────────────────────
 // STATE
 // ─────────────────────────────────────────────
@@ -532,7 +678,9 @@ function defaultState() {
       outside: false,
       outsideType: 'dineout',
       outsideFoodId: 'mandi',
-      lunchType: 'leftovers', // 'leftovers' | 'canteen'
+      lunchType: 'leftovers',
+      customMeal: null, // {name, type, cal, protein, carb, fat}
+      useCustom: false,
     })),
     grocery: WEEKLY_GROCERY.map((g,i)=>({...g,id:i,checked:false})),
     customGrocery: [],
@@ -735,8 +883,14 @@ function renderWeekGrid() {
       const prev = STATE.week[d-1] || {};
       if (prev.lunchType === 'canteen') lunchText = '🏢 Office Canteen';
       else if (prev.outside) lunchText = '🏢 Office Canteen';
+      else if (prev.useCustom && prev.customMeal) lunchText = '✏️ ' + prev.customMeal.name;
       else lunchText = getMeal(prev.mealId).name;
     }
+
+    const dinnerName = outside ? '🌙 ' + (dayData.outsideType === 'dineout' ? 'Dine Out' : 'Order In')
+      : (dayData.useCustom && dayData.customMeal) ? '✏️ ' + dayData.customMeal.name
+      : meal.name;
+    const activeMeal = (dayData.useCustom && dayData.customMeal) ? dayData.customMeal : meal;
 
     const card = document.createElement('div');
     card.className = 'day-card' + (activeDay === d ? ' active-day' : '');
@@ -749,8 +903,8 @@ function renderWeekGrid() {
       <div class="day-body">
         <div class="meal-slot">
           <div class="meal-type-lbl">Dinner</div>
-          <div class="meal-name-sm">${outside ? '🌙 ' + (dayData.outsideType === 'dineout' ? 'Dine Out' : 'Order In') : meal.name}</div>
-          ${!outside ? `<div class="meal-protein-sm">~${meal.protein}g protein</div><div class="meal-cal-sm">~${meal.cal} kcal</div>` : '<div class="meal-cal-sm" style="color:var(--purple);">Night off! 🎉</div>'}
+          <div class="meal-name-sm">${dinnerName}</div>
+          ${!outside ? `<div class="meal-protein-sm">~${activeMeal.protein||'?'}g protein</div><div class="meal-cal-sm">~${activeMeal.cal||'?'} kcal</div>` : '<div class="meal-cal-sm" style="color:var(--purple);">Night off! 🎉</div>'}
         </div>
         <div class="meal-slot">
           <div class="meal-type-lbl">Tmrw Lunch</div>
@@ -780,19 +934,40 @@ function renderDetail(d) {
   const isVegDay = isTuesVegOnly(d);
   const mtype = isVegDay ? 'veg' : meal.type;
 
-  // macros
-  const drink = DRINKS.find(x => x.id === STATE.morning.drink) || DRINKS[4];
-  let mornCal = drink.cal, mornProt = drink.protein;
-  (STATE.morning.snacks||[]).forEach(sid => {
-    const s = SNACKS.find(x => x.id === sid); if(s){mornCal+=s.cal;mornProt+=s.protein;}
-  });
-  const totalCal = outside ? mornCal : meal.cal + mornCal;
-  const totalProt = outside ? mornProt : meal.protein + mornProt;
+  // active dinner (custom overrides preset)
+  const useCustom = dayData.useCustom && dayData.customMeal;
+  const activeDinner = useCustom ? dayData.customMeal : meal;
 
-  // prev day lunch
+  // morning macros
+  const drink = DRINKS.find(x => x.id === STATE.morning.drink) || DRINKS[4];
+  let mornCal = drink.cal, mornProt = drink.protein, mornCarb = 0, mornFat = 0;
+  (STATE.morning.snacks||[]).forEach(sid => {
+    const s = SNACKS.find(x => x.id === sid);
+    if(s){ mornCal+=s.cal; mornProt+=s.protein; }
+  });
+
+  // daily totals
+  const dinCal = outside ? 0 : (activeDinner.cal || 0);
+  const dinProt = outside ? 0 : (activeDinner.protein || 0);
+  const dinCarb = outside ? 0 : (activeDinner.carb || 0);
+  const dinFat = outside ? 0 : (activeDinner.fat || 0);
+
+  // include prev day lunch if leftovers
   const prevData = d > 0 ? (STATE.week[d-1] || {}) : null;
-  const prevMeal = prevData ? getMeal(prevData.mealId) : null;
   const prevOutside = prevData ? prevData.outside : false;
+  const prevUseCustom = prevData && prevData.useCustom && prevData.customMeal;
+  const prevMealObj = prevData ? (prevUseCustom ? prevData.customMeal : getMeal(prevData.mealId)) : null;
+  const lunchIsCanteen = !prevData || prevOutside || (prevData.lunchType === 'canteen');
+  const lunchCal = lunchIsCanteen ? 0 : (prevMealObj ? prevMealObj.cal || 0 : 0);
+  const lunchProt = lunchIsCanteen ? 0 : (prevMealObj ? prevMealObj.protein || 0 : 0);
+  const lunchCarb = lunchIsCanteen ? 0 : (prevMealObj ? prevMealObj.carb || 0 : 0);
+  const lunchFat = lunchIsCanteen ? 0 : (prevMealObj ? prevMealObj.fat || 0 : 0);
+
+  const totalCal = mornCal + dinCal + lunchCal;
+  const totalProt = mornProt + dinProt + lunchProt;
+  const totalCarb = mornCarb + dinCarb + lunchCarb;
+  const totalFat = mornFat + dinFat + lunchFat;
+  const totalFibre = Math.round((dinCarb * 0.12) + 3); // rough estimate
 
   // compliment
   const comp = COMPLIMENTS[d % COMPLIMENTS.length];
@@ -802,7 +977,7 @@ function renderDetail(d) {
   const mealOptHTML = availMeals.map(m => {
     const tag = m.type === 'veg' ? '<span class="opt-tag tag-v">V</span>' : m.type === 'nonveg' ? '<span class="opt-tag tag-n">NV</span>' : '<span class="opt-tag tag-b">V+NV</span>';
     const isV = m.type === 'veg';
-    return `<button class="meal-option-btn ${isV ? 'veg-opt' : ''} ${!outside && dayData.mealId === m.id ? 'sel' : ''}" onclick="setMeal(${d},'${m.id}')">${m.name}${tag}<div class="opt-macro">${m.protein}g P · ${m.cal} kcal</div></button>`;
+    return `<button class="meal-option-btn ${isV ? 'veg-opt' : ''} ${!outside && !useCustom && dayData.mealId === m.id ? 'sel' : ''}" onclick="setMeal(${d},'${m.id}')">${m.name}${tag}<div class="opt-macro">${m.protein}g P · ${m.cal} kcal</div></button>`;
   }).join('');
 
   // outside food
@@ -819,11 +994,14 @@ function renderDetail(d) {
     <div class="detail-section">
       <div class="detail-sec-title">🥡 Tomorrow's Lunch (Update)</div>
       <div class="lunch-option-row">
-        <button class="lunch-opt-btn ${(STATE.week[d]||{}).lunchType !== 'canteen' && !outside ? 'sel' : ''}" onclick="setLunchType(${d},'leftovers')">🍱 Leftovers from Tonight</button>
-        <button class="lunch-opt-btn ${(STATE.week[d]||{}).lunchType === 'canteen' || outside ? 'sel' : ''}" onclick="setLunchType(${d},'canteen')">🏢 Office Canteen</button>
+        <button class="lunch-opt-btn ${(dayData.lunchType !== 'canteen') && !outside ? 'sel' : ''}" onclick="setLunchType(${d},'leftovers')">🍱 Leftovers from Tonight</button>
+        <button class="lunch-opt-btn ${dayData.lunchType === 'canteen' || outside ? 'sel' : ''}" onclick="setLunchType(${d},'canteen')">🏢 Office Canteen</button>
       </div>
     </div>
   ` : '';
+
+  // custom meal form values
+  const cm = dayData.customMeal || {};
 
   document.getElementById('detailContent').innerHTML = `
     <div class="detail-header">
@@ -831,38 +1009,63 @@ function renderDetail(d) {
       <div class="detail-badges">
         ${isVegDay ? '<span class="day-badge badge-veg">🌿 Veg Only (Tuesday)</span>' : ''}
         ${outside ? '<span class="day-badge badge-out">🌙 Outside Food Night</span>' : ''}
-        ${!isVegDay && !outside ? '<span class="day-badge badge-both">All meal types available</span>' : ''}
+        ${useCustom ? '<span class="day-badge" style="background:#FDF0E0;color:#E8760A;">✏️ Custom Meal</span>' : ''}
+        ${!isVegDay && !outside && !useCustom ? '<span class="day-badge badge-both">All meal types available</span>' : ''}
       </div>
     </div>
     <div class="detail-body">
 
-      <div class="macro-strip">
-        <div class="macro-box"><div class="macro-box-val">${outside ? '~'+mornCal : '~'+totalCal}</div><div class="macro-box-lbl">Total kcal/day</div></div>
-        <div class="macro-box hi"><div class="macro-box-val">${outside ? '~'+mornProt+'g' : '~'+totalProt+'g'}</div><div class="macro-box-lbl">Total Protein</div></div>
-        <div class="macro-box"><div class="macro-box-val">${outside ? '—' : '~'+meal.carb+'g'}</div><div class="macro-box-lbl">Carbs (dinner)</div></div>
-        <div class="macro-box"><div class="macro-box-val">${outside ? '—' : '~'+meal.fat+'g'}</div><div class="macro-box-lbl">Fat (dinner)</div></div>
+      <!-- DAILY TOTAL BAR -->
+      <div class="day-total-bar">
+        <div class="day-total-title">📊 Your Day's Nutrition (Morning + Lunch + Dinner) — Per Person</div>
+        <div class="day-total-grid">
+          <div class="day-total-box">
+            <div class="day-total-val amber">~${outside ? mornCal : totalCal}</div>
+            <div class="day-total-lbl">Total kcal</div>
+          </div>
+          <div class="day-total-box">
+            <div class="day-total-val green">~${outside ? mornProt : totalProt}g</div>
+            <div class="day-total-lbl">Protein</div>
+          </div>
+          <div class="day-total-box">
+            <div class="day-total-val blue">~${outside ? '?' : totalCarb}g</div>
+            <div class="day-total-lbl">Carbs</div>
+          </div>
+          <div class="day-total-box">
+            <div class="day-total-val pink">~${outside ? '?' : totalFat}g</div>
+            <div class="day-total-lbl">Fats</div>
+          </div>
+          <div class="day-total-box">
+            <div class="day-total-val" style="color:#FCD34D;">~${outside ? '?' : totalFibre}g</div>
+            <div class="day-total-lbl">Est. Fibre</div>
+          </div>
+        </div>
+        ${outside ? '<div style="font-size:10px;color:rgba(255,255,255,.3);margin-top:8px;">Outside food macros excluded — shown is morning only</div>' : ''}
+        ${lunchIsCanteen && !outside ? '<div style="font-size:10px;color:rgba(255,255,255,.3);margin-top:8px;">Office canteen lunch excluded from total</div>' : ''}
       </div>
 
       ${!outside ? `
       <div class="detail-section">
-        <div class="detail-sec-title">🍽 Tonight's Dinner</div>
+        <div class="detail-sec-title">🍽 Tonight's Dinner ${useCustom ? '<span class="custom-meal-badge">Custom</span>' : ''}</div>
         <div class="meal-detail-row">
-          <div class="meal-detail-name">${meal.name}
-            <span class="opt-tag ${mtype==='veg'?'tag-v':mtype==='nonveg'?'tag-n':'tag-b'}" style="font-size:10px;">${mtype==='veg'?'Veg Only':mtype==='nonveg'?'Non-Veg':'Veg + Non-Veg'}</span>
+          <div class="meal-detail-name">${activeDinner.name}
+            <span class="opt-tag ${(activeDinner.type||mtype)==='veg'?'tag-v':(activeDinner.type||mtype)==='nonveg'?'tag-n':'tag-b'}" style="font-size:10px;">${(activeDinner.type||mtype)==='veg'?'Veg':(activeDinner.type||mtype)==='nonveg'?'Non-Veg':'Any'}</span>
           </div>
-          <div class="meal-detail-note">${meal.note}</div>
+          ${activeDinner.note ? `<div class="meal-detail-note">${activeDinner.note}</div>` : ''}
           <div class="chip-row">
-            <span class="chip chip-p">🥩 ${meal.protein}g protein</span>
-            <span class="chip chip-c">🔥 ${meal.cal} kcal</span>
-            <span class="chip chip-carb">🌾 ${meal.carb}g carbs</span>
-            <span class="chip chip-fat">🫒 ${meal.fat}g fat</span>
+            ${activeDinner.protein ? `<span class="chip chip-p">🥩 ${activeDinner.protein}g protein</span>` : ''}
+            ${activeDinner.cal ? `<span class="chip chip-c">🔥 ${activeDinner.cal} kcal</span>` : ''}
+            ${activeDinner.carb ? `<span class="chip chip-carb">🌾 ${activeDinner.carb}g carbs</span>` : ''}
+            ${activeDinner.fat ? `<span class="chip chip-fat">🫒 ${activeDinner.fat}g fat</span>` : ''}
           </div>
         </div>
       </div>
+      ${!useCustom ? `
       <div class="detail-section">
         <div class="detail-sec-title">🥄 Prep Steps (Before Evening Cooking)</div>
         ${meal.prep.map(p=>`<div class="prep-item"><div class="prep-dot ${mtype==='veg'?'g':''}"></div><div>${p}</div></div>`).join('')}
       </div>
+      ` : ''}
       ` : `
       <div class="outside-section">
         <div class="outside-title">🌙 Outside Food — Night Off for Meenakshi! 🎉</div>
@@ -886,13 +1089,13 @@ function renderDetail(d) {
       </div>
       `}
 
-      ${prevMeal && d > 0 ? `
+      ${prevMealObj && d > 0 ? `
       <div class="detail-section">
         <div class="detail-sec-title">🥡 Office Lunch Today (From ${DAYS_SHORT[d-1]})</div>
         <div class="meal-detail-row" style="opacity:.75;">
-          ${prevOutside || (prevData||{}).lunchType === 'canteen' 
-            ? `<div class="meal-detail-name">🏢 Office Canteen</div><div class="meal-detail-note">Outside food / canteen today for lunch</div>`
-            : `<div class="meal-detail-name">${prevMeal.name}</div><div class="chip-row"><span class="chip chip-p">🥩 ${prevMeal.protein}g protein</span><span class="chip chip-c">🔥 ${prevMeal.cal} kcal</span></div>`
+          ${lunchIsCanteen
+            ? `<div class="meal-detail-name">🏢 Office Canteen</div><div class="meal-detail-note">Canteen / outside food for lunch today</div>`
+            : `<div class="meal-detail-name">${prevMealObj.name}</div><div class="chip-row"><span class="chip chip-p">🥩 ${prevMealObj.protein||'?'}g protein</span><span class="chip chip-c">🔥 ${prevMealObj.cal||'?'} kcal</span></div>`
           }
         </div>
       </div>
@@ -902,10 +1105,53 @@ function renderDetail(d) {
 
       <div class="detail-section">
         <div class="detail-sec-title">✏️ Change Tonight's Dinner</div>
-        <div style="margin-bottom:8px;">
-          <button class="outside-opt-btn ${outside?'sel':''}" onclick="toggleOutside(${d})" style="margin-right:6px;">${outside ? '✓ Outside Food ON — click to cook at home' : '🌙 Switch to Outside Food'}</button>
+        <div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="outside-opt-btn ${outside?'sel':''}" onclick="toggleOutside(${d})">${outside ? '✓ Outside Food ON' : '🌙 Switch to Outside Food'}</button>
         </div>
-        ${!outside ? `<div class="meal-picker-grid">${mealOptHTML}</div>` : ''}
+        ${!outside ? `
+          <div class="meal-picker-grid" style="margin-bottom:10px;">${mealOptHTML}</div>
+          <!-- CUSTOM MEAL ENTRY -->
+          <button class="custom-meal-toggle" onclick="toggleCustomForm(${d})">
+            ${useCustom ? '✏️ Edit Custom Meal — ' + activeDinner.name : '➕ Add Custom / Unlisted Dish'}
+          </button>
+          <div class="custom-meal-form ${customMealFormOpen ? 'open' : ''}" id="customMealForm">
+            <div style="font-size:11px;color:var(--charcoal-light);margin-bottom:10px;">Enter your dish. Macros are optional — leave blank if unknown.</div>
+            <div class="cm-grid">
+              <div class="cm-full">
+                <div class="cm-label">Dish Name *</div>
+                <input class="cm-input" id="cm_name" placeholder="e.g. Butter Chicken, Dal Makhani..." value="${cm.name||''}">
+              </div>
+              <div>
+                <div class="cm-label">Calories (kcal)</div>
+                <input class="cm-input" id="cm_cal" type="number" placeholder="e.g. 450" value="${cm.cal||''}">
+              </div>
+              <div>
+                <div class="cm-label">Protein (g)</div>
+                <input class="cm-input" id="cm_prot" type="number" placeholder="e.g. 35" value="${cm.protein||''}">
+              </div>
+              <div>
+                <div class="cm-label">Carbs (g)</div>
+                <input class="cm-input" id="cm_carb" type="number" placeholder="e.g. 40" value="${cm.carb||''}">
+              </div>
+              <div>
+                <div class="cm-label">Fat (g)</div>
+                <input class="cm-input" id="cm_fat" type="number" placeholder="e.g. 12" value="${cm.fat||''}">
+              </div>
+              <div class="cm-full">
+                <div class="cm-label">Note (optional)</div>
+                <input class="cm-input" id="cm_note" placeholder="e.g. From mom's recipe, extra spicy" value="${cm.note||''}">
+              </div>
+            </div>
+            <div class="cm-label" style="margin-bottom:6px;">Type</div>
+            <div class="cm-type-row">
+              <button class="cm-type-btn vt ${customMealType==='veg'?'sel':''}" onclick="setCMType('veg')">🌿 Veg</button>
+              <button class="cm-type-btn nvt ${customMealType==='nonveg'?'sel':''}" onclick="setCMType('nonveg')">🍗 Non-Veg</button>
+              <button class="cm-type-btn bt ${customMealType==='both'?'sel':''}" onclick="setCMType('both')">Both</button>
+            </div>
+            <button class="cm-save-btn" onclick="saveCustomMeal(${d})">✅ Save & Use This for Tonight</button>
+            ${useCustom ? `<button style="width:100%;padding:7px;background:none;border:1px solid var(--card-border);border-radius:7px;color:var(--charcoal-light);font-size:12px;cursor:pointer;margin-top:6px;font-family:'Plus Jakarta Sans',sans-serif;" onclick="clearCustomMeal(${d})">Remove custom — go back to menu</button>` : ''}
+          </div>
+        ` : ''}
       </div>
 
       <div class="compliment-card">
@@ -962,6 +1208,101 @@ function setLunchType(d, type) {
   STATE.week[d].lunchType = type;
   saveLocal(); renderWeekGrid(); renderDetail(d);
   showToast(type === 'canteen' ? '🏢 Lunch: Office Canteen' : '🍱 Lunch: Leftovers');
+}
+
+// ─────────────────────────────────────────────
+// CUSTOM MEAL
+// ─────────────────────────────────────────────
+function toggleCustomForm(d) {
+  customMealFormOpen = !customMealFormOpen;
+  const form = document.getElementById('customMealForm');
+  if (form) form.className = 'custom-meal-form' + (customMealFormOpen ? ' open' : '');
+}
+
+function setCMType(type) {
+  customMealType = type;
+  document.querySelectorAll('.cm-type-btn').forEach(b => b.classList.remove('sel'));
+  const map = {veg:'vt', nonveg:'nvt', both:'bt'};
+  document.querySelectorAll('.' + map[type]).forEach(b => b.classList.add('sel'));
+}
+
+function saveCustomMeal(d) {
+  const name = document.getElementById('cm_name').value.trim();
+  if (!name) { showToast('Please enter a dish name'); return; }
+  const cal = parseInt(document.getElementById('cm_cal').value) || null;
+  const protein = parseInt(document.getElementById('cm_prot').value) || null;
+  const carb = parseInt(document.getElementById('cm_carb').value) || null;
+  const fat = parseInt(document.getElementById('cm_fat').value) || null;
+  const note = document.getElementById('cm_note').value.trim();
+  if (!STATE.week[d]) STATE.week[d] = {};
+  STATE.week[d].customMeal = { name, cal, protein, carb, fat, note, type: customMealType };
+  STATE.week[d].useCustom = true;
+  STATE.week[d].outside = false;
+  STATE.week[d].lunchType = 'leftovers';
+  customMealFormOpen = false;
+  saveLocal(); renderWeekGrid(); renderDetail(d);
+  showToast('✏️ Custom meal saved! Syncing to Meenakshi...');
+}
+
+function clearCustomMeal(d) {
+  if (!STATE.week[d]) return;
+  STATE.week[d].customMeal = null;
+  STATE.week[d].useCustom = false;
+  customMealFormOpen = false;
+  saveLocal(); renderWeekGrid(); renderDetail(d);
+  showToast('Back to menu selection');
+}
+
+// ─────────────────────────────────────────────
+// FRUITS
+// ─────────────────────────────────────────────
+function renderFruits() {
+  const el = document.getElementById('fruitsList');
+  if (!el) return;
+  el.innerHTML = FRUITS.map(f => `
+    <div class="fruit-row">
+      <div class="fruit-emoji">${f.emoji}</div>
+      <div class="fruit-info">
+        <div class="fruit-name">${f.name}</div>
+        <div class="fruit-detail">${f.detail} · ${f.note}</div>
+      </div>
+      <div class="fruit-macros">${f.cal} kcal<br>${f.protein}g P</div>
+    </div>
+  `).join('');
+}
+
+// ─────────────────────────────────────────────
+// MEAL IDEAS
+// ─────────────────────────────────────────────
+function renderMealIdeas() {
+  const el = document.getElementById('ideasList');
+  if (!el) return;
+  el.innerHTML = MEAL_IDEAS.map((idea, i) => `
+    <div class="idea-item">
+      <div class="idea-title">
+        ${idea.title}
+        <button class="use-idea-btn" onclick="useIdeaForDay(${i})">Use Today</button>
+      </div>
+      <div class="idea-desc">${idea.desc}</div>
+      <div class="idea-chips">
+        <span class="idea-chip ic-time">⏱ ${idea.time}</span>
+        <span class="idea-chip ic-p">🥩 ${idea.protein}</span>
+        <span class="idea-chip ic-easy">⭐ ${idea.easy}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function useIdeaForDay(ideaIdx) {
+  if (activeDay === null) { showToast('Click a day card first, then tap Use Today'); return; }
+  const idea = MEAL_IDEAS[ideaIdx];
+  if (!STATE.week[activeDay]) STATE.week[activeDay] = {};
+  STATE.week[activeDay].mealId = idea.mealId;
+  STATE.week[activeDay].useCustom = false;
+  STATE.week[activeDay].outside = false;
+  STATE.week[activeDay].lunchType = 'leftovers';
+  saveLocal(); renderWeekGrid(); renderDetail(activeDay);
+  showToast('💡 Idea applied to ' + DAYS_SHORT[activeDay] + '!');
 }
 
 // ─────────────────────────────────────────────
@@ -1051,6 +1392,8 @@ function renderAll(){
   renderWeekGrid();
   renderGrocery();
   renderTodo();
+  renderFruits();
+  renderMealIdeas();
 }
 
 // ─────────────────────────────────────────────
